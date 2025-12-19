@@ -187,7 +187,8 @@ A production-ready FastAPI application that orchestrates multiple specialized ag
 
 ### Environment Variables
 1. `SEO_SHEET_URL` is set for SEO queries (format: `https://docs.google.com/spreadsheets/d/...`)
-2. `LITELLM_PROXY_URL` defaults to `http://localhost:4000` (LiteLLM proxy must be running)
+2. `LITELLM_BASE_URL` defaults to `http://3.110.18.218` (LiteLLM proxy endpoint)
+3. `LITELLM_API_KEY` - Provided hackathon API key: `sk-9yHVJYve_A0-CN67G1Fztg`
 
 ### Data Format
 1. **GA4 Property ID** format: `properties/{numeric_id}`
