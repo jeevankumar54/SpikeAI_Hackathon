@@ -1,0 +1,75 @@
+{
+  "tier1_analytics": [
+    {
+      "name": "Daily Metrics Breakdown",
+      "request": {
+        "propertyId": "YOUR_PROPERTY_ID",
+        "query": "Give me a daily breakdown of page views, users, and sessions for the /pricing page over the last 14 days. Summarize any noticeable trends."
+      }
+    },
+    {
+      "name": "Traffic Source Analysis",
+      "request": {
+        "propertyId": "YOUR_PROPERTY_ID",
+        "query": "What are the top 5 traffic sources driving users to the pricing page in the last 30 days?"
+      }
+    },
+    {
+      "name": "Calculated Insight",
+      "request": {
+        "propertyId": "YOUR_PROPERTY_ID",
+        "query": "Calculate the average daily page views for the homepage over the last 30 days. Compare it to the previous 30-day period and explain whether traffic is increasing or decreasing."
+      }
+    },
+    {
+      "name": "Simple Total Users Query",
+      "request": {
+        "propertyId": "YOUR_PROPERTY_ID",
+        "query": "Give me total users and sessions in the last 7 days"
+      }
+    }
+  ],
+  "tier2_seo": [
+    {
+      "name": "Conditional Filtering",
+      "request": {
+        "query": "Which URLs do not use HTTPS and have title tags longer than 60 characters?"
+      }
+    },
+    {
+      "name": "Indexability Overview",
+      "request": {
+        "query": "Group all pages by indexability status and provide a count for each group with a brief explanation."
+      }
+    },
+    {
+      "name": "Calculated SEO Insight",
+      "request": {
+        "query": "Calculate the percentage of indexable pages on the site. Based on this number, assess whether the site's technical SEO health is good, average, or poor."
+      }
+    }
+  ],
+  "tier3_multi_agent": [
+    {
+      "name": "Analytics + SEO Fusion",
+      "request": {
+        "propertyId": "YOUR_PROPERTY_ID",
+        "query": "What are the top 10 pages by page views in the last 14 days, and what are their corresponding title tags?"
+      }
+    },
+    {
+      "name": "High Traffic High Risk Pages",
+      "request": {
+        "propertyId": "YOUR_PROPERTY_ID",
+        "query": "Which pages are in the top 20% by views but have missing or duplicate meta descriptions? Explain the SEO risk."
+      }
+    },
+    {
+      "name": "Cross-Agent JSON Output",
+      "request": {
+        "propertyId": "YOUR_PROPERTY_ID",
+        "query": "Return the top 5 pages by views along with their title tags and indexability status in JSON format."
+      }
+    }
+  ]
+}
