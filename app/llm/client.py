@@ -1,13 +1,18 @@
+# LLM Client for LiteLLM Proxy
+# Handles communication with Gemini models via LiteLLM
+
 """
-LLM Client for LiteLLM Proxy
-Handles communication with Gemini models via LiteLLM
+LLM Client for Google AI (Gemini)
+Handles communication with Gemini models via Google AI SDK
 """
 
 import os
 import json
 import logging
+import asyncio
 from typing import Dict, Any, Optional
-import httpx
+import google.generativeai as genai
+from google.generativeai.types import HarmCategory, HarmBlockThreshold
 from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception
 
 logger = logging.getLogger(__name__)
@@ -269,19 +274,23 @@ Always respond as if speaking to a human user, not outputting debug information.
 
 
 def is_retryable_exception(exc):
-    """Check if exception should be retried (only 429 rate limiting)"""
+    """Check if exception should be retried (rate limiting or resource exhausted)"""
+    # Google AI SDK raises ResourceExhausted for rate limits
+    exc_str = str(exc).lower()
     return (
-        isinstance(exc, httpx.HTTPStatusError)
-        and exc.response.status_code == 429
+        "resource exhausted" in exc_str or 
+        "429" in exc_str or 
+        "quota" in exc_str or
+        "rate limit" in exc_str
     )
 
 
 class LLMClient:
-    """Client for interacting with LiteLLM proxy"""
+    # """Client for interacting with LiteLLM proxy"""
+    """Client for interacting with Google AI (Gemini)"""
     
     def __init__(
         self, 
-        base_url: str = "http://3.110.18.218",
         api_key: Optional[str] = None,
         model: str = "gemini-2.5-flash",
         timeout: int = 60
@@ -290,25 +299,77 @@ class LLMClient:
         Initialize LLM client
         
         Args:
-            base_url: LiteLLM proxy base URL
-            api_key: API key (from env or config)
-            model: Model name (hackathon-provided models: gemini-2.5-flash, gemini-2.5-pro, gemini-3-pro-preview)
+            # base_url: LiteLLM proxy base URL
+            # api_key: API key (from env or config)
+            # model: Model name (hackathon-provided models: gemini-2.5-flash, gemini-2.5-pro, gemini-3-pro-preview)
+            api_key: Google AI API key (from env or config)
+            model: Model name (gemini-2.0-flash-exp, gemini-1.5-flash, gemini-1.5-pro)
             timeout: Request timeout in seconds
         """
-        self.base_url = base_url.rstrip('/')
-        self.api_key = api_key or os.getenv("LITELLM_API_KEY", "")
-        self.model = model
+        # self.base_url = base_url.rstrip('/')
+        # self.api_key = api_key or os.getenv("LITELLM_API_KEY", "")
+        # self.model = model
+        self.api_key = api_key or os.getenv("GOOGLE_AI_API_KEY", "")
+        self.model_name = model
         self.timeout = timeout
         
         # CRITICAL: Warn if API key is missing
         if not self.api_key:
-            logger.error("LITELLM_API_KEY not found in environment! Set it in .env file or as environment variable.")
-            logger.error("All LLM requests will fail with 401 Unauthorized until API key is configured.")
+            # logger.error("LITELLM_API_KEY not found in environment! Set it in .env file or as environment variable.")
+            # logger.error("All LLM requests will fail with 401 Unauthorized until API key is configured.")
+            logger.error("GOOGLE_AI_API_KEY not found in environment! Set it in .env file or as environment variable.")
+            logger.error("All LLM requests will fail until API key is configured.")
+        else:
+            # Configure the Google AI SDK
+            genai.configure(api_key=self.api_key)
+            logger.info(f"Google AI SDK configured with model: {model}")
         
         # Validate Gemini model (hackathon-provided models)
-        allowed_models = ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-3-pro-preview"]
-        if model not in allowed_models:
-            logger.warning(f"Model {model} not in allowed list. Proceeding anyway.")
+        # allowed_models = ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-3-pro-preview"]
+        # if model not in allowed_models:
+        #     logger.warning(f"Model {model} not in allowed list. Proceeding anyway.")
+
+        # Initialize the model
+        self.model = None
+        if self.api_key:
+            try:
+                self.model = genai.GenerativeModel(
+                    model_name=self.model_name,
+                    safety_settings={
+                        HarmCategory.HARM_CATEGORY_HATE_SPEECH: HarmBlockThreshold.BLOCK_NONE,
+                        HarmCategory.HARM_CATEGORY_HARASSMENT: HarmBlockThreshold.BLOCK_NONE,
+                        HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT: HarmBlockThreshold.BLOCK_NONE,
+                        HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT: HarmBlockThreshold.BLOCK_NONE,
+                    }
+                )
+                logger.info("Gemini model initialized successfully")
+            except Exception as e:
+                logger.error(f"Failed to initialize Gemini model: {e}")
+    
+    def _messages_to_prompt(self, messages: list) -> str:
+        """
+        Convert OpenAI-style messages to a prompt for Gemini
+        
+        Args:
+            messages: List of message dictionaries with 'role' and 'content'
+            
+        Returns:
+            Formatted prompt string
+        """
+        prompt_parts = []
+        
+        for msg in messages:
+            role = msg.get("role", "user")
+            content = msg.get("content", "")
+            
+            if role == "system":
+                prompt_parts.append(f"SYSTEM INSTRUCTIONS:\n{content}\n")
+            elif role == "user":
+                prompt_parts.append(f"USER:\n{content}\n")
+            elif role == "assistant":
+                prompt_parts.append(f"ASSISTANT:\n{content}\n")
+        
+        return "\n".join(prompt_parts)
     
     @retry(
         stop=stop_after_attempt(3),
@@ -318,52 +379,67 @@ class LLMClient:
     )
     async def _make_request(self, messages: list, response_format: Optional[Dict] = None) -> Dict[str, Any]:
         """
-        Make request to LiteLLM proxy with retry logic
+        Make request to Google AI (Gemini) with retry logic
         
         Args:
-            messages: List of message dictionaries
-            response_format: Optional response format specification
+            messages: List of message dictionaries (OpenAI format)
+            response_format: Optional response format specification (not fully supported by Gemini)
             
         Returns:
-            API response dictionary
+            API response dictionary in OpenAI format for compatibility
         """
-        headers = {
-            "Content-Type": "application/json"
-        }
+        if not self.model:
+            raise ValueError("Gemini model not initialized. Check your GOOGLE_AI_API_KEY.")
         
-        if self.api_key:
-            headers["Authorization"] = f"Bearer {self.api_key}"
+        # Convert messages to prompt
+        prompt = self._messages_to_prompt(messages)
         
-        payload = {
-            "model": self.model,
-            "messages": messages,
-            "temperature": 0.1  # Low temperature for consistent reasoning
-        }
+        # Add JSON instruction if response_format is specified
+        if response_format and response_format.get("type") == "json_object":
+            prompt += "\n\nIMPORTANT: Respond ONLY with valid JSON. No markdown, no explanations."
         
-        if response_format:
-            payload["response_format"] = response_format
-        
-        async with httpx.AsyncClient(timeout=self.timeout) as client:
-            try:
-                response = await client.post(
-                    f"{self.base_url}/chat/completions",
-                    headers=headers,
-                    json=payload
+        try:
+            # Generate content (blocking call, so wrap in asyncio.to_thread)
+            logger.debug(f"Sending request to Gemini ({self.model_name})")
+            
+            response = await asyncio.to_thread(
+                self.model.generate_content,
+                prompt,
+                generation_config=genai.types.GenerationConfig(
+                    temperature=0.1,  # Low temperature for consistent reasoning
+                    max_output_tokens=8192,
                 )
-                response.raise_for_status()
-                return response.json()
+            )
             
-            except httpx.HTTPStatusError as e:
-                if e.response.status_code == 429:
-                    logger.warning("Rate limited (429). Retrying...")
-                    raise  # Retry via tenacity
-                else:
-                    logger.error(f"HTTP error: {e.response.status_code} - {e.response.text}")
-                    raise
+            # Extract text from response
+            if not response.text:
+                logger.error("Empty response from Gemini")
+                raise ValueError("Empty response from Gemini API")
             
-            except Exception as e:
-                logger.error(f"LLM request failed: {str(e)}")
-                raise
+            # Return in OpenAI-compatible format
+            return {
+                "choices": [{
+                    "message": {
+                        "content": response.text.strip()
+                    }
+                }]
+            }
+        
+        except Exception as e:
+            error_msg = str(e).lower()
+            
+            # Check for rate limiting
+            if "resource exhausted" in error_msg or "429" in error_msg or "quota" in error_msg:
+                logger.warning("Rate limited by Google AI. Retrying...")
+                raise  # Retry via tenacity
+            
+            # Check for other common errors
+            if "api key not valid" in error_msg or "api_key_invalid" in error_msg:
+                logger.error("Invalid Google AI API key. Get one from: https://makersuite.google.com/app/apikey")
+                raise ValueError("Invalid Google AI API key")
+            
+            logger.error(f"Gemini API request failed: {str(e)}")
+            raise
     
     async def detect_intent(self, query: str) -> Dict[str, str]:
         """
@@ -518,12 +594,7 @@ class LLMClient:
                     ]
                 }
     
-    async def generate_explanation(
-        self, 
-        query: str, 
-        tool_results: Dict[str, Any],
-        intent: str
-    ) -> str:
+    async def generate_explanation(self, query: str, tool_results: Dict[str, Any], intent: str) -> str:
         """
         Generate natural language explanation from tool results
         

@@ -27,11 +27,7 @@ class MCPDispatcher:
         """Initialize MCP dispatcher"""
         logger.info("MCP Dispatcher initialized")
     
-    async def execute_tools(
-        self, 
-        tool_plan: Dict[str, Any], 
-        property_id: Optional[str] = None
-    ) -> Dict[str, Any]:
+    async def execute_tools(self, tool_plan: Dict[str, Any], property_id: Optional[str] = None) -> Dict[str, Any]:
         """
         Execute tools from a tool plan
         
@@ -68,12 +64,7 @@ class MCPDispatcher:
         logger.info(f"Executed {len(results)} tools")
         return results
     
-    async def execute_tool(
-        self,
-        tool_name: str,
-        arguments: Dict[str, Any],
-        property_id: Optional[str] = None
-    ) -> Dict[str, Any]:
+    async def execute_tool(self, tool_name: str, arguments: Dict[str, Any], property_id: Optional[str] = None) -> Dict[str, Any]:
         """
         Execute a single tool
         
@@ -148,12 +139,7 @@ class MCPDispatcher:
                 f"Invalid tool: {tool_name}. Allowed tools: {allowed_tools}"
             ) from e
     
-    def _validate_arguments(
-        self,
-        tool_name: str,
-        arguments: Dict[str, Any],
-        schema: Dict[str, Any]
-    ) -> None:
+    def _validate_arguments(self, tool_name: str, arguments: Dict[str, Any], schema: Dict[str, Any]) -> None:
         """
         Validate tool arguments against schema (basic validation)
         

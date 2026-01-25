@@ -43,11 +43,7 @@ class AnalyticsAgent:
                     f"Ensure credentials.json exists in project root."
                 ) from e
     
-    async def execute(
-        self,
-        arguments: Dict[str, Any],
-        context: Dict[str, Any]
-    ) -> Dict[str, Any]:
+    async def execute(self, arguments: Dict[str, Any], context: Dict[str, Any]) -> Dict[str, Any]:
         """
         Execute GA4 analytics query
         

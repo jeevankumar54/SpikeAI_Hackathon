@@ -20,7 +20,7 @@ from google.analytics.data_v1beta.types import (
 from google.oauth2 import service_account
 
 logger = logging.getLogger(__name__)
-
+  
 
 class GA4Client:
     """
@@ -151,15 +151,7 @@ class GA4Client:
         logger.warning(f"Unknown date range '{date_range_str}', defaulting to last7Days")
         return DateRange(start_date="7daysAgo", end_date="yesterday")
     
-    async def run_report(
-        self,
-        property_id: str,
-        metrics: List[str],
-        dimensions: List[str],
-        date_range: str,
-        filters: Optional[Dict[str, Any]] = None,
-        limit: int = 10000
-    ) -> Dict[str, Any]:
+    async def run_report(self, property_id: str, metrics: List[str], dimensions: List[str], date_range: str, filters: Optional[Dict[str, Any]] = None, limit: int = 10000) -> Dict[str, Any]:
         """
         Run GA4 report using Data API
         
@@ -233,12 +225,7 @@ class GA4Client:
             logger.error(f"GA4 API call failed: {str(e)}")
             raise
     
-    def _parse_response(
-        self,
-        response,
-        metrics: List[str],
-        dimensions: List[str]
-    ) -> Dict[str, Any]:
+    def _parse_response(self, response, metrics: List[str], dimensions: List[str]) -> Dict[str, Any]:
         """
         Parse GA4 API response into structured format
         

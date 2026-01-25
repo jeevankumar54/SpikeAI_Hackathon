@@ -1,0 +1,544 @@
+INFO:app.mcp.tools:Registered tool: ga4.run_report
+INFO:app.mcp.tools:Registered tool: seo.filter_urls
+INFO:app.mcp.tools:Tool registry initialized with 2 tools
+INFO:app.agents.analytics_agent:Analytics Agent initialized
+INFO:app.mcp.tools:GA4 executor registered
+INFO:app.agents.analytics_agent:Analytics Agent registered with MCP
+INFO:app.agents.seo_agent:SEO Agent initialized
+INFO:app.mcp.tools:SEO executor registered
+INFO:app.agents.seo_agent:SEO Agent registered with MCP
+INFO:app.mcp.tools:GA4 executor registered
+INFO:app.agents.analytics_agent:Analytics Agent registered with MCP
+INFO:app.mcp.tools:SEO executor registered
+INFO:app.agents.seo_agent:SEO Agent registered with MCP
+INFO:     Started server process [8900]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55141 - "GET /health HTTP/1.1" 200 OK
+INFO:app.main:Received query: Show me total users and sessions in the last 7 days...
+ERROR:app.llm.client:LITELLM_API_KEY not found in environment! Set it in .env file or as environment variable.
+ERROR:app.llm.client:All LLM requests will fail with 401 Unauthorized until API key is configured.
+INFO:app.orchestrator:Processing query: Show me total users and sessions in the last 7 days...
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.orchestrator:Intent detection failed: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:app.orchestrator:Fallback: detected analytics intent from keywords
+INFO:app.orchestrator:Intent detected: analytics
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.llm.client:Tool planning failed: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:app.orchestrator:Tool plan created: 1 tools
+INFO:app.mcp.dispatcher:MCP Dispatcher initialized
+INFO:app.mcp.dispatcher:Executing tool: ga4.run_report
+INFO:app.agents.analytics_agent:Executing analytics query...
+INFO:app.agents.analytics_agent:Validating GA4 request...
+INFO:app.agents.analytics_agent:Validation passed
+INFO:app.ga4.client:Found credentials.json in project root: D:\my_files\Hackathons\SpikeAI_Hackathon\credentials.json
+INFO:app.ga4.client:Loading GA4 credentials from: D:\my_files\Hackathons\SpikeAI_Hackathon\credentials.json
+INFO:app.ga4.client:GA4 client initialized successfully
+INFO:app.agents.analytics_agent:GA4 client loaded successfully
+INFO:app.agents.analytics_agent:Calling GA4 API: 3 metrics, 1 dimensions
+INFO:app.ga4.client:Running GA4 report for property: properties/516816036
+INFO:app.ga4.client:Calling GA4 API with 3 metrics and 1 dimensions
+INFO:app.ga4.client:GA4 report completed: 1 rows returned
+INFO:app.agents.analytics_agent:Analytics query successful: 1 rows
+INFO:app.mcp.dispatcher:Executed 1 tools
+INFO:app.orchestrator:Aggregated 1 tool results
+INFO:app.llm.client:Generating explanation via LLM...
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.llm.client:Failed to generate explanation: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+Traceback (most recent call last):
+  File "D:\my_files\Hackathons\SpikeAI_Hackathon\app\llm\client.py", line 564, in generate_explanation
+    response = await self._make_request(messages)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 88, in async_wrapped
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 47, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\__init__.py", line 314, in iter
+    return fut.result()
+           ^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 50, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\my_files\Hackathons\SpikeAI_Hackathon\app\llm\client.py", line 353, in _make_request
+    response.raise_for_status()
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_models.py", line 761, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:     127.0.0.1:55143 - "POST /query HTTP/1.1" 200 OK
+INFO:app.main:Received query: What are the top 5 countries by sessions in the last 30 days?...
+INFO:app.orchestrator:Processing query: What are the top 5 countries by sessions in the last 30 days?...
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.orchestrator:Intent detection failed: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:app.orchestrator:Fallback: detected analytics intent from keywords
+INFO:app.orchestrator:Intent detected: analytics
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.llm.client:Tool planning failed: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:app.orchestrator:Tool plan created: 1 tools
+INFO:app.mcp.dispatcher:Executing tool: ga4.run_report
+INFO:app.agents.analytics_agent:Executing analytics query...
+INFO:app.agents.analytics_agent:Validating GA4 request...
+INFO:app.agents.analytics_agent:Validation passed
+INFO:app.agents.analytics_agent:Calling GA4 API: 3 metrics, 1 dimensions
+INFO:app.ga4.client:Running GA4 report for property: properties/516816036
+INFO:app.ga4.client:Calling GA4 API with 3 metrics and 1 dimensions
+INFO:app.ga4.client:GA4 report completed: 1 rows returned
+INFO:app.agents.analytics_agent:Analytics query successful: 1 rows
+INFO:app.mcp.dispatcher:Executed 1 tools
+INFO:app.orchestrator:Aggregated 1 tool results
+INFO:app.llm.client:Generating explanation via LLM...
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.llm.client:Failed to generate explanation: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+Traceback (most recent call last):
+  File "D:\my_files\Hackathons\SpikeAI_Hackathon\app\llm\client.py", line 564, in generate_explanation
+    response = await self._make_request(messages)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 88, in async_wrapped
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 47, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\__init__.py", line 314, in iter
+    return fut.result()
+           ^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 50, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\my_files\Hackathons\SpikeAI_Hackathon\app\llm\client.py", line 353, in _make_request
+    response.raise_for_status()
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_models.py", line 761, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:     127.0.0.1:55157 - "POST /query HTTP/1.1" 200 OK
+INFO:app.main:Received query: How many sessions came from mobile vs desktop in the last 7 days?...
+INFO:app.orchestrator:Processing query: How many sessions came from mobile vs desktop in the last 7 days?...
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.orchestrator:Intent detection failed: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:app.orchestrator:Fallback: detected analytics intent from keywords
+INFO:app.orchestrator:Intent detected: analytics
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.llm.client:Tool planning failed: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:app.orchestrator:Tool plan created: 1 tools
+INFO:app.mcp.dispatcher:Executing tool: ga4.run_report
+INFO:app.agents.analytics_agent:Executing analytics query...
+INFO:app.agents.analytics_agent:Validating GA4 request...
+INFO:app.agents.analytics_agent:Validation passed
+INFO:app.agents.analytics_agent:Calling GA4 API: 3 metrics, 1 dimensions
+INFO:app.ga4.client:Running GA4 report for property: properties/516816036
+INFO:app.ga4.client:Calling GA4 API with 3 metrics and 1 dimensions
+INFO:app.ga4.client:GA4 report completed: 1 rows returned
+INFO:app.agents.analytics_agent:Analytics query successful: 1 rows
+INFO:app.mcp.dispatcher:Executed 1 tools
+INFO:app.orchestrator:Aggregated 1 tool results
+INFO:app.llm.client:Generating explanation via LLM...
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.llm.client:Failed to generate explanation: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+Traceback (most recent call last):
+  File "D:\my_files\Hackathons\SpikeAI_Hackathon\app\llm\client.py", line 564, in generate_explanation
+    response = await self._make_request(messages)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 88, in async_wrapped
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 47, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\__init__.py", line 314, in iter
+    return fut.result()
+           ^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 50, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\my_files\Hackathons\SpikeAI_Hackathon\app\llm\client.py", line 353, in _make_request
+    response.raise_for_status()
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_models.py", line 761, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:     127.0.0.1:55162 - "POST /query HTTP/1.1" 200 OK
+INFO:app.main:Received query: Show me page views by page path for the last 14 days...
+INFO:app.orchestrator:Processing query: Show me page views by page path for the last 14 days...
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.orchestrator:Intent detection failed: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:app.orchestrator:Fallback: using 'seo' as safe default for unknown queries
+INFO:app.orchestrator:Intent detected: seo
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.llm.client:Tool planning failed: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:app.orchestrator:Tool plan created: 1 tools
+INFO:app.mcp.dispatcher:Executing tool: seo.filter_urls
+INFO:app.agents.seo_agent:Executing SEO query...
+INFO:app.seo.sheets_reader:\U0001f511 Loading Sheets credentials from: D:\my_files\Hackathons\SpikeAI_Hackathon\credentials.json
+INFO:app.seo.sheets_reader:\u2705 Sheets client initialized successfully (authenticated)
+INFO:app.seo.sheets_reader:   Can read multiple worksheets from spreadsheet
+INFO:app.seo.sheets_reader:
+INFO:app.seo.sheets_reader:   IMPORTANT: Ensure service account has access to your spreadsheet!
+INFO:app.seo.sheets_reader:   1. Open credentials.json and find the 'client_email' value
+INFO:app.seo.sheets_reader:   2. Share your Google Sheet with that email address (Viewer permission)
+INFO:app.seo.sheets_reader:   3. Without this, you'll only be able to read the first sheet via public CSV export
+INFO:app.agents.seo_agent:Sheets reader loaded successfully
+INFO:app.seo.sheets_reader:Reading Google Sheet: https://docs.google.com/spreadsheets/d/1FI_GWmTnXy83EiZZnrZVqPKsAD5bKTpGU3vwupR-v40/edit?usp=sharing
+INFO:app.seo.sheets_reader:============================================================
+INFO:app.seo.sheets_reader:Reading ALL worksheets from Google Sheet...
+INFO:app.seo.sheets_reader:============================================================
+INFO:app.seo.sheets_reader:Opening spreadsheet: https://docs.google.com/spreadsheets/d/1FI_GWmTnXy83EiZZnrZVqPKsAD5bKTpGU3vwupR-v40/edit?usp=sharing
+INFO:app.seo.sheets_reader:Found 25 worksheets:
+INFO:app.seo.sheets_reader:  - accessibility_all
+INFO:app.seo.sheets_reader:  - canonicals_all
+INFO:app.seo.sheets_reader:  - content_all
+INFO:app.seo.sheets_reader:  - directives_all
+INFO:app.seo.sheets_reader:  - external_all
+INFO:app.seo.sheets_reader:  - h1_all
+INFO:app.seo.sheets_reader:  - h2_all
+INFO:app.seo.sheets_reader:  - hreflang_all
+INFO:app.seo.sheets_reader:  - images_all
+INFO:app.seo.sheets_reader:  - internal_all
+INFO:app.seo.sheets_reader:  - javascript_all
+INFO:app.seo.sheets_reader:  - link_metrics_all
+INFO:app.seo.sheets_reader:  - links_all
+INFO:app.seo.sheets_reader:  - meta_description_all
+INFO:app.seo.sheets_reader:  - mobile_all
+INFO:app.seo.sheets_reader:  - page_titles_all
+INFO:app.seo.sheets_reader:  - pagespeed_all
+INFO:app.seo.sheets_reader:  - pagination_all
+INFO:app.seo.sheets_reader:  - response_codes_all
+INFO:app.seo.sheets_reader:  - search_console_all
+INFO:app.seo.sheets_reader:  - security_all
+INFO:app.seo.sheets_reader:  - sitemaps_all
+INFO:app.seo.sheets_reader:  - url_all
+INFO:app.seo.sheets_reader:  - structured_data_all
+INFO:app.seo.sheets_reader:  - validation_all
+INFO:app.seo.sheets_reader:[1/25] Reading worksheet 'accessibility_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'accessibility_all': 21 rows, 14 columns
+INFO:app.seo.sheets_reader:[2/25] Reading worksheet 'canonicals_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'canonicals_all': 21 rows, 11 columns
+INFO:app.seo.sheets_reader:[3/25] Reading worksheet 'content_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'content_all': 21 rows, 14 columns
+INFO:app.seo.sheets_reader:[4/25] Reading worksheet 'directives_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'directives_all': 99 rows, 8 columns
+INFO:app.seo.sheets_reader:[5/25] Reading worksheet 'external_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'external_all': 49 rows, 7 columns
+INFO:app.seo.sheets_reader:[6/25] Reading worksheet 'h1_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'h1_all': 21 rows, 5 columns
+INFO:app.seo.sheets_reader:[7/25] Reading worksheet 'h2_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'h2_all': 21 rows, 7 columns
+INFO:app.seo.sheets_reader:[8/25] Reading worksheet 'hreflang_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'hreflang_all': 21 rows, 10 columns
+INFO:app.seo.sheets_reader:[9/25] Reading worksheet 'images_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'images_all': 59 rows, 6 columns
+INFO:app.seo.sheets_reader:[10/25] Reading worksheet 'internal_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'internal_all': 103 rows, 67 columns
+INFO:app.seo.sheets_reader:[11/25] Reading worksheet 'javascript_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'javascript_all': 21 rows, 31 columns
+INFO:app.seo.sheets_reader:[12/25] Reading worksheet 'link_metrics_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'link_metrics_all': 25 rows, 4 columns
+INFO:app.seo.sheets_reader:[13/25] Reading worksheet 'links_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'links_all': 21 rows, 14 columns
+INFO:app.seo.sheets_reader:[14/25] Reading worksheet 'meta_description_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'meta_description_all': 21 rows, 6 columns
+INFO:app.seo.sheets_reader:[15/25] Reading worksheet 'mobile_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'mobile_all': 21 rows, 5 columns
+INFO:app.seo.sheets_reader:[16/25] Reading worksheet 'page_titles_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'page_titles_all': 21 rows, 6 columns
+INFO:app.seo.sheets_reader:[17/25] Reading worksheet 'pagespeed_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'pagespeed_all': 21 rows, 4 columns
+INFO:app.seo.sheets_reader:[18/25] Reading worksheet 'pagination_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'pagination_all': 21 rows, 10 columns
+INFO:app.seo.sheets_reader:[19/25] Reading worksheet 'response_codes_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'response_codes_all': 152 rows, 9 columns
+INFO:app.seo.sheets_reader:[20/25] Reading worksheet 'search_console_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'search_console_all': 25 rows, 4 columns
+INFO:app.seo.sheets_reader:[21/25] Reading worksheet 'security_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'security_all': 103 rows, 9 columns
+INFO:app.seo.sheets_reader:[22/25] Reading worksheet 'sitemaps_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'sitemaps_all': 25 rows, 5 columns
+INFO:app.seo.sheets_reader:[23/25] Reading worksheet 'url_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'url_all': 103 rows, 11 columns
+INFO:app.seo.sheets_reader:[24/25] Reading worksheet 'structured_data_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'structured_data_all': 21 rows, 13 columns
+INFO:app.seo.sheets_reader:[25/25] Reading worksheet 'validation_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'validation_all': 103 rows, 10 columns
+INFO:app.seo.sheets_reader:
+Combining 25 worksheets...
+INFO:app.seo.sheets_reader:============================================================
+INFO:app.seo.sheets_reader:\u2705 SUCCESS: Combined 25 worksheets
+INFO:app.seo.sheets_reader:   Total rows: 1140
+INFO:app.seo.sheets_reader:   Total columns: 120
+INFO:app.seo.sheets_reader:   Columns: ['address', 'content_type', 'status_code', 'status', 'all_violations', 'best_practice_violations', 'wcag_2.0_a_violations', 'wcag_2.0_aa_violations', 'wcag_2.0_aaa_violations', 'wcag_2.1_aa_violations']...
+INFO:app.seo.sheets_reader:============================================================
+INFO:app.agents.seo_agent:SEO query successful: 1000 rows
+INFO:app.mcp.dispatcher:Executed 1 tools
+INFO:app.orchestrator:Aggregated 1 tool results
+WARNING:app.llm.client:Tool results too large (4434953 chars), truncating...
+INFO:app.llm.client:Generating explanation via LLM...
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.llm.client:Failed to generate explanation: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+Traceback (most recent call last):
+  File "D:\my_files\Hackathons\SpikeAI_Hackathon\app\llm\client.py", line 564, in generate_explanation
+    response = await self._make_request(messages)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 88, in async_wrapped
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 47, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\__init__.py", line 314, in iter
+    return fut.result()
+           ^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 50, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\my_files\Hackathons\SpikeAI_Hackathon\app\llm\client.py", line 353, in _make_request
+    response.raise_for_status()
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_models.py", line 761, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:     127.0.0.1:55167 - "POST /query HTTP/1.1" 200 OK
+INFO:app.main:Received query: Give me a daily breakdown of users for the last 7 days...
+INFO:app.orchestrator:Processing query: Give me a daily breakdown of users for the last 7 days...
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.orchestrator:Intent detection failed: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:app.orchestrator:Fallback: detected analytics intent from keywords
+INFO:app.orchestrator:Intent detected: analytics
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.llm.client:Tool planning failed: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:app.orchestrator:Tool plan created: 1 tools
+INFO:app.mcp.dispatcher:Executing tool: ga4.run_report
+INFO:app.agents.analytics_agent:Executing analytics query...
+INFO:app.agents.analytics_agent:Validating GA4 request...
+INFO:app.agents.analytics_agent:Validation passed
+INFO:app.agents.analytics_agent:Calling GA4 API: 3 metrics, 1 dimensions
+INFO:app.ga4.client:Running GA4 report for property: properties/516816036
+INFO:app.ga4.client:Calling GA4 API with 3 metrics and 1 dimensions
+INFO:app.ga4.client:GA4 report completed: 1 rows returned
+INFO:app.agents.analytics_agent:Analytics query successful: 1 rows
+INFO:app.mcp.dispatcher:Executed 1 tools
+INFO:app.orchestrator:Aggregated 1 tool results
+INFO:app.llm.client:Generating explanation via LLM...
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.llm.client:Failed to generate explanation: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+Traceback (most recent call last):
+  File "D:\my_files\Hackathons\SpikeAI_Hackathon\app\llm\client.py", line 564, in generate_explanation
+    response = await self._make_request(messages)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 88, in async_wrapped
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 47, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\__init__.py", line 314, in iter
+    return fut.result()
+           ^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 50, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\my_files\Hackathons\SpikeAI_Hackathon\app\llm\client.py", line 353, in _make_request
+    response.raise_for_status()
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_models.py", line 761, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:     127.0.0.1:60661 - "POST /query HTTP/1.1" 200 OK
+INFO:app.main:Received query: Show me data for /nonexistent-page-12345 in the last 7 days...
+INFO:app.orchestrator:Processing query: Show me data for /nonexistent-page-12345 in the last 7 days...
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.orchestrator:Intent detection failed: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:app.orchestrator:Fallback: using 'seo' as safe default for unknown queries
+INFO:app.orchestrator:Intent detected: seo
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.llm.client:Tool planning failed: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:app.orchestrator:Tool plan created: 1 tools
+INFO:app.mcp.dispatcher:Executing tool: seo.filter_urls
+INFO:app.agents.seo_agent:Executing SEO query...
+INFO:app.seo.sheets_reader:Reading Google Sheet: https://docs.google.com/spreadsheets/d/1FI_GWmTnXy83EiZZnrZVqPKsAD5bKTpGU3vwupR-v40/edit?usp=sharing
+INFO:app.seo.sheets_reader:============================================================
+INFO:app.seo.sheets_reader:Reading ALL worksheets from Google Sheet...
+INFO:app.seo.sheets_reader:============================================================
+INFO:app.seo.sheets_reader:Opening spreadsheet: https://docs.google.com/spreadsheets/d/1FI_GWmTnXy83EiZZnrZVqPKsAD5bKTpGU3vwupR-v40/edit?usp=sharing
+INFO:app.seo.sheets_reader:Found 25 worksheets:
+INFO:app.seo.sheets_reader:  - accessibility_all
+INFO:app.seo.sheets_reader:  - canonicals_all
+INFO:app.seo.sheets_reader:  - content_all
+INFO:app.seo.sheets_reader:  - directives_all
+INFO:app.seo.sheets_reader:  - external_all
+INFO:app.seo.sheets_reader:  - h1_all
+INFO:app.seo.sheets_reader:  - h2_all
+INFO:app.seo.sheets_reader:  - hreflang_all
+INFO:app.seo.sheets_reader:  - images_all
+INFO:app.seo.sheets_reader:  - internal_all
+INFO:app.seo.sheets_reader:  - javascript_all
+INFO:app.seo.sheets_reader:  - link_metrics_all
+INFO:app.seo.sheets_reader:  - links_all
+INFO:app.seo.sheets_reader:  - meta_description_all
+INFO:app.seo.sheets_reader:  - mobile_all
+INFO:app.seo.sheets_reader:  - page_titles_all
+INFO:app.seo.sheets_reader:  - pagespeed_all
+INFO:app.seo.sheets_reader:  - pagination_all
+INFO:app.seo.sheets_reader:  - response_codes_all
+INFO:app.seo.sheets_reader:  - search_console_all
+INFO:app.seo.sheets_reader:  - security_all
+INFO:app.seo.sheets_reader:  - sitemaps_all
+INFO:app.seo.sheets_reader:  - url_all
+INFO:app.seo.sheets_reader:  - structured_data_all
+INFO:app.seo.sheets_reader:  - validation_all
+INFO:app.seo.sheets_reader:[1/25] Reading worksheet 'accessibility_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'accessibility_all': 21 rows, 14 columns
+INFO:app.seo.sheets_reader:[2/25] Reading worksheet 'canonicals_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'canonicals_all': 21 rows, 11 columns
+INFO:app.seo.sheets_reader:[3/25] Reading worksheet 'content_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'content_all': 21 rows, 14 columns
+INFO:app.seo.sheets_reader:[4/25] Reading worksheet 'directives_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'directives_all': 99 rows, 8 columns
+INFO:app.seo.sheets_reader:[5/25] Reading worksheet 'external_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'external_all': 49 rows, 7 columns
+INFO:app.seo.sheets_reader:[6/25] Reading worksheet 'h1_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'h1_all': 21 rows, 5 columns
+INFO:app.seo.sheets_reader:[7/25] Reading worksheet 'h2_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'h2_all': 21 rows, 7 columns
+INFO:app.seo.sheets_reader:[8/25] Reading worksheet 'hreflang_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'hreflang_all': 21 rows, 10 columns
+INFO:app.seo.sheets_reader:[9/25] Reading worksheet 'images_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'images_all': 59 rows, 6 columns
+INFO:app.seo.sheets_reader:[10/25] Reading worksheet 'internal_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'internal_all': 103 rows, 67 columns
+INFO:app.seo.sheets_reader:[11/25] Reading worksheet 'javascript_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'javascript_all': 21 rows, 31 columns
+INFO:app.seo.sheets_reader:[12/25] Reading worksheet 'link_metrics_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'link_metrics_all': 25 rows, 4 columns
+INFO:app.seo.sheets_reader:[13/25] Reading worksheet 'links_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'links_all': 21 rows, 14 columns
+INFO:app.seo.sheets_reader:[14/25] Reading worksheet 'meta_description_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'meta_description_all': 21 rows, 6 columns
+INFO:app.seo.sheets_reader:[15/25] Reading worksheet 'mobile_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'mobile_all': 21 rows, 5 columns
+INFO:app.seo.sheets_reader:[16/25] Reading worksheet 'page_titles_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'page_titles_all': 21 rows, 6 columns
+INFO:app.seo.sheets_reader:[17/25] Reading worksheet 'pagespeed_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'pagespeed_all': 21 rows, 4 columns
+INFO:app.seo.sheets_reader:[18/25] Reading worksheet 'pagination_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'pagination_all': 21 rows, 10 columns
+INFO:app.seo.sheets_reader:[19/25] Reading worksheet 'response_codes_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'response_codes_all': 152 rows, 9 columns
+INFO:app.seo.sheets_reader:[20/25] Reading worksheet 'search_console_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'search_console_all': 25 rows, 4 columns
+INFO:app.seo.sheets_reader:[21/25] Reading worksheet 'security_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'security_all': 103 rows, 9 columns
+INFO:app.seo.sheets_reader:[22/25] Reading worksheet 'sitemaps_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'sitemaps_all': 25 rows, 5 columns
+INFO:app.seo.sheets_reader:[23/25] Reading worksheet 'url_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'url_all': 103 rows, 11 columns
+INFO:app.seo.sheets_reader:[24/25] Reading worksheet 'structured_data_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'structured_data_all': 21 rows, 13 columns
+INFO:app.seo.sheets_reader:[25/25] Reading worksheet 'validation_all'...
+INFO:app.seo.sheets_reader:  \u2705 Loaded 'validation_all': 103 rows, 10 columns
+INFO:app.seo.sheets_reader:
+Combining 25 worksheets...
+INFO:app.seo.sheets_reader:============================================================
+INFO:app.seo.sheets_reader:\u2705 SUCCESS: Combined 25 worksheets
+INFO:app.seo.sheets_reader:   Total rows: 1140
+INFO:app.seo.sheets_reader:   Total columns: 120
+INFO:app.seo.sheets_reader:   Columns: ['address', 'content_type', 'status_code', 'status', 'all_violations', 'best_practice_violations', 'wcag_2.0_a_violations', 'wcag_2.0_aa_violations', 'wcag_2.0_aaa_violations', 'wcag_2.1_aa_violations']...
+INFO:app.seo.sheets_reader:============================================================
+INFO:app.agents.seo_agent:SEO query successful: 1000 rows
+INFO:app.mcp.dispatcher:Executed 1 tools
+INFO:app.orchestrator:Aggregated 1 tool results
+WARNING:app.llm.client:Tool results too large (4434953 chars), truncating...
+INFO:app.llm.client:Generating explanation via LLM...
+INFO:httpx:HTTP Request: POST http://3.110.18.218/chat/completions "HTTP/1.1 401 Unauthorized"
+ERROR:app.llm.client:HTTP error: 401 - {"error":{"message":"Authentication Error, No api key passed in.","type":"auth_error","param":"None","code":"401"}}
+ERROR:app.llm.client:Failed to generate explanation: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+Traceback (most recent call last):
+  File "D:\my_files\Hackathons\SpikeAI_Hackathon\app\llm\client.py", line 564, in generate_explanation
+    response = await self._make_request(messages)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 88, in async_wrapped
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 47, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\__init__.py", line 314, in iter
+    return fut.result()
+           ^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\tenacity\_asyncio.py", line 50, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\my_files\Hackathons\SpikeAI_Hackathon\app\llm\client.py", line 353, in _make_request
+    response.raise_for_status()
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_models.py", line 761, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '401 Unauthorized' for url 'http://3.110.18.218/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:     127.0.0.1:60666 - "POST /query HTTP/1.1" 200 OK

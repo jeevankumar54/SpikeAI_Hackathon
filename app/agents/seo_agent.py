@@ -40,11 +40,7 @@ class SEOAgent:
                 logger.error(f"Failed to load Sheets reader: {e}")
                 raise RuntimeError(f"Sheets reader initialization failed: {str(e)}") from e
     
-    async def execute(
-        self,
-        arguments: Dict[str, Any],
-        context: Dict[str, Any]
-    ) -> Dict[str, Any]:
+    async def execute(self, arguments: Dict[str, Any], context: Dict[str, Any]) -> Dict[str, Any]:
         """
         Execute SEO query
         

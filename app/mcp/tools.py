@@ -16,7 +16,7 @@ class ToolDefinition:
     name: str
     description: str
     input_schema: Dict[str, Any]
-    executor: Callable
+    executor: Callable  # Async function that executes the tool
 
 
 # Tool Registry - Single source of truth for allowed tools

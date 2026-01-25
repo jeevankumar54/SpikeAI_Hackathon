@@ -206,11 +206,7 @@ class Orchestrator:
                 ]
             }
     
-    async def _execute_tools(
-        self, 
-        tool_plan: Dict[str, Any], 
-        property_id: Optional[str]
-    ) -> Dict[str, Any]:
+    async def _execute_tools(self, tool_plan: Dict[str, Any], property_id: Optional[str]) -> Dict[str, Any]:
         """
         Execute tools via MCP dispatcher
         

@@ -26,3 +26,4 @@ for query in queries:
     print(data.get('answer', 'No answer')[:500])
     print(f"\nIntent: {data.get('metadata', {}).get('intent')}")
     print(f"Tools: {data.get('metadata', {}).get('tools_used')}")
+
