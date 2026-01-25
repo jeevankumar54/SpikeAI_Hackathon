@@ -35,7 +35,8 @@ class QueryResponse(BaseModel):
 async def health_check():
     """Health check endpoint for deployment verification"""
     # Check critical environment variables
-    has_llm_key = bool(os.getenv("LITELLM_API_KEY"))
+    # has_llm_key = bool(os.getenv("LITELLM_API_KEY"))
+    has_llm_key = bool(os.getenv("GOOGLE_AI_API_KEY"))
     has_seo_url = bool(os.getenv("SEO_SHEET_URL"))
     
     return {
