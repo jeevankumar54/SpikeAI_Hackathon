@@ -394,9 +394,17 @@ class LLMClient:
         # Convert messages to prompt
         prompt = self._messages_to_prompt(messages)
         
+        # Configure generation settings
+        gen_config = genai.types.GenerationConfig(
+            temperature=0.1,  # Low temperature for consistent reasoning
+            max_output_tokens=8192,
+        )
+        
         # Add JSON instruction if response_format is specified
         if response_format and response_format.get("type") == "json_object":
-            prompt += "\n\nIMPORTANT: Respond ONLY with valid JSON. No markdown, no explanations."
+            prompt += "\n\nIMPORTANT: Respond ONLY with valid JSON. No markdown, no explanations, no code blocks."
+            # Note: response_mime_type is only available in some Gemini models
+            # gen_config.response_mime_type = "application/json"
         
         try:
             # Generate content (blocking call, so wrap in asyncio.to_thread)
@@ -405,10 +413,7 @@ class LLMClient:
             response = await asyncio.to_thread(
                 self.model.generate_content,
                 prompt,
-                generation_config=genai.types.GenerationConfig(
-                    temperature=0.1,  # Low temperature for consistent reasoning
-                    max_output_tokens=8192,
-                )
+                generation_config=gen_config
             )
             
             # Extract text from response
@@ -466,6 +471,13 @@ class LLMClient:
             response = await self._make_request(messages)
             content = response["choices"][0]["message"]["content"].strip()
             
+            # Remove markdown code blocks if present (Gemini often wraps JSON in ```json ... ```)
+            if content.startswith("```"):
+                # Extract JSON from markdown code block
+                lines = content.split("\n")
+                # Remove first line (```json or ```) and last line (```)
+                content = "\n".join(lines[1:-1]).strip()
+            
             # Parse JSON response
             intent_data = json.loads(content)
             
@@ -478,14 +490,22 @@ class LLMClient:
         
         except json.JSONDecodeError as e:
             logger.error(f"Failed to parse intent JSON: {e}")
+            logger.error(f"Raw response: {content[:200]}")
             # Fallback: analyze query text
             query_lower = query.lower()
-            if any(kw in query_lower for kw in ["traffic", "views", "sessions", "users", "conversions", "bounce"]):
+            
+            # Analytics keywords
+            if any(kw in query_lower for kw in ["traffic", "views", "pageviews", "sessions", "users", "conversions", "bounce", "visitors"]):
                 return {"intent": "analytics"}
-            elif any(kw in query_lower for kw in ["title", "description", "meta", "seo", "keywords"]):
+            
+            # SEO keywords (including "pages", "urls", "addresses")
+            elif any(kw in query_lower for kw in ["title", "description", "meta", "seo", "keywords", "pages", "urls", "url", "address", "indexability", "https", "http", "protocol"]):
                 return {"intent": "seo"}
+            
+            # Default to SEO for unknown queries (safer than "both")
             else:
-                return {"intent": "both"}
+                logger.warning(f"Could not classify query, defaulting to 'seo': {query}")
+                return {"intent": "seo"}
     
     async def plan_tools(self, query: str, intent: str, property_id: Optional[str]) -> Dict[str, Any]:
         """
@@ -520,6 +540,11 @@ class LLMClient:
         try:
             response = await self._make_request(messages)
             content = response["choices"][0]["message"]["content"].strip()
+            
+            # Remove markdown code blocks if present
+            if content.startswith("```"):
+                lines = content.split("\n")
+                content = "\n".join(lines[1:-1]).strip()
             
             # Parse JSON response
             plan = json.loads(content)
